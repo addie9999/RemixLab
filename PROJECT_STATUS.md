@@ -15,7 +15,16 @@ The main branch contained README.md and requirements.txt only. No committed impl
 - [x] Local WAV remix CLI with validation, resampling, safe peak handling and overwrite protection.
 - [x] Python regression tests, browser functional checks and reproducibility verification.
 - [x] README aligned with actual measured results and honest limitations; no invented listening outcomes.
-- [ ] Push complete project to the dedicated repository and verify the remote commit and CI.
+- [x] Push complete project to the dedicated repository and verify the remote commit and CI.
+
+## Delivery verification
+
+- Implementation commit: `4b13aed5cd10ca4260813a17517b600ada9ebe30` on `addie9999/RemixLab/main`.
+- All 50 committed files verified against GitHub by matching blob SHAs.
+- GitHub Actions: Windows audio tests, Linux audio tests, and the research/browser job all passed. Run: https://github.com/addie9999/RemixLab/actions/runs/46889769116
+- Live demo: https://addie9999.github.io/RemixLab/demo.html — verified HTTP 200, audio decoding, actual playback, slider endpoints and no JavaScript errors.
+- Profile repository `addie9999/addie9999` remained at its original commit `c5de6136760a8ab045dd847b0054d783d1a58031`.
+- A final documentation-only commit adds these delivery notes and the live-demo link; application code and generated results are unchanged from the tested implementation commit.
 
 ## Verified locally
 

@@ -8,6 +8,8 @@ RemixLab compares median-filter harmonic/percussive separation with a small supe
 
 ## Listen in a minute
 
+**[Open the live listening room](https://addie9999.github.io/RemixLab/demo.html)** — or download it for fully offline use:
+
 1. Download the repository ZIP with **Code → Download ZIP** and extract it.
 2. Open **demo.html** in a desktop browser. No installation, network, account or API key is needed.
 3. Choose the held-out or stress loop and a method, then press **Play remix**. Move the drum slider while it plays.
