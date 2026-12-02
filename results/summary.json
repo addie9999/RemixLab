@@ -1,0 +1,65 @@
+{
+  "drum_gain": 0.25,
+  "n_rows": 64,
+  "n_test_clips": 32,
+  "summary": [
+    {
+      "condition": "held-out",
+      "drum_sdr_db": 2.687092595482587,
+      "harmonic_sdr_db": 10.061769463277269,
+      "method": "median",
+      "n_clips": 16,
+      "remix_gain_db": 2.687092595482587,
+      "remix_sdr_db": 12.61215969942476,
+      "untouched_sdr_db": 9.925067103942174
+    },
+    {
+      "condition": "held-out",
+      "drum_sdr_db": 1.422566201429294,
+      "harmonic_sdr_db": 8.797243069223974,
+      "method": "learned",
+      "n_clips": 16,
+      "remix_gain_db": 1.4225662014292935,
+      "remix_sdr_db": 11.347633305371467,
+      "untouched_sdr_db": 9.925067103942174
+    },
+    {
+      "condition": "stress",
+      "drum_sdr_db": 0.9409046773228757,
+      "harmonic_sdr_db": -6.67605970147955,
+      "method": "median",
+      "n_clips": 16,
+      "remix_gain_db": 0.9409046773228757,
+      "remix_sdr_db": -2.828527518770322,
+      "untouched_sdr_db": -3.769432196093198
+    },
+    {
+      "condition": "stress",
+      "drum_sdr_db": 0.4897750060017908,
+      "harmonic_sdr_db": -7.127189372800636,
+      "method": "learned",
+      "n_clips": 16,
+      "remix_gain_db": 0.48977500600179075,
+      "remix_sdr_db": -3.279657190091407,
+      "untouched_sdr_db": -3.769432196093198
+    }
+  ],
+  "winner_counts": {
+    "learned": 0,
+    "median": 32,
+    "tie": 0
+  },
+  "winner_counts_by_condition": {
+    "held-out": {
+      "learned": 0,
+      "median": 16,
+      "tie": 0
+    },
+    "stress": {
+      "learned": 0,
+      "median": 16,
+      "tie": 0
+    }
+  },
+  "winner_metric": "paired remix_sdr_db; ties within 1e-9 dB"
+}
