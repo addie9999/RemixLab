@@ -63,6 +63,26 @@ def test_wav_io_resamples_integer_float_stereo_and_refuses_overwrite(tmp_path):
     np.testing.assert_allclose(audio.remix_signal(np.ones(512), np.ones(512), 0.25), 1.25)
 
 
+def test_read_wav_24bit_pcm_left_aligned(tmp_path):
+    import struct
+    from remixlab import audio
+
+    values = [-8388608, -4194304, 0, 4194304, 8388607]
+    samples = values * 103
+    pcm = b"".join((value & 0xFFFFFF).to_bytes(3, "little") for value in samples)
+    fmt = struct.pack("<HHIIHH", 1, 1, 16000, 48000, 3, 24)
+    body = b"WAVE" + b"fmt " + struct.pack("<I", len(fmt)) + fmt
+    body += b"data" + struct.pack("<I", len(pcm)) + pcm
+    wav = b"RIFF" + struct.pack("<I", len(body)) + body
+    path = tmp_path / "24bit.wav"
+    path.write_bytes(wav)
+
+    decoded = audio.read_wav(path)
+    expected = np.array(values * 103, dtype=np.float64) / 8388608
+    assert decoded.shape == (len(samples),)
+    np.testing.assert_allclose(decoded, expected, atol=1 / 8388608)
+
+
 def test_cli_exports_both_methods_and_reports_invalid_inputs(tmp_path):
     from pathlib import Path
     import subprocess
